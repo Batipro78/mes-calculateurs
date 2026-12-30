@@ -26,14 +26,17 @@ function parseSlug(slug: string): { prixAchat: number; plusValue: number; annees
 }
 
 export function generateStaticParams() {
+  // Site statique (Cloudflare) : une adresse absente d'ici = 404. Chaque page lie toutes les durees
+  // d'ANNEES pour le meme prix et la meme plus-value : on fabrique donc toutes les durees.
+  const paires = new Set<string>();
+  for (const pv of PLUS_VALUES) paires.add(`200000|${pv}`);
+  for (const pa of PRIX_ACHAT) paires.add(`${pa}|100000`);
   const slugs: string[] = [];
-  for (const pv of PLUS_VALUES) {
-    for (const a of [5, 10, 15, 22, 30]) {
-      slugs.push(`200000-euros-plus-value-${pv}-euros-${a}-ans`);
+  for (const paire of paires) {
+    const [pa, pv] = paire.split("|");
+    for (const a of ANNEES) {
+      slugs.push(`${pa}-euros-plus-value-${pv}-euros-${a}-ans`);
     }
-  }
-  for (const pa of PRIX_ACHAT) {
-    slugs.push(`${pa}-euros-plus-value-100000-euros-10-ans`);
   }
   return slugs.map((s) => ({ params: s }));
 }

@@ -61,25 +61,25 @@ export default function Page() {
           </h2>
           <ul className="text-slate-600 space-y-1">
             <li>
-              <strong>Hebergeur :</strong> Vercel Inc.
+              <strong>Hebergeur :</strong> Cloudflare, Inc.
             </li>
             <li>
-              <strong>Adresse :</strong> 340 S Lemon Ave #4133, Walnut, CA
-              91789, USA
+              <strong>Adresse :</strong> 101 Townsend St., San Francisco, CA
+              94107, USA
             </li>
             <li>
               <strong>Site :</strong>{" "}
               <a
-                href="https://vercel.com"
+                href="https://www.cloudflare.com"
                 className="text-blue-600 hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                vercel.com
+                cloudflare.com
               </a>
             </li>
             <li>
-              <strong>Conformite RGPD :</strong> Vercel est signataire du Data
+              <strong>Conformite RGPD :</strong> Cloudflare est signataire du Data
               Privacy Framework UE-USA et applique les Clauses Contractuelles
               Types pour les transferts de donnees hors Union europeenne.
             </li>
@@ -129,7 +129,7 @@ export default function Page() {
             5. Donnees personnelles et cookies
           </h2>
           <p className="text-slate-600 leading-relaxed">
-            Le site utilise <strong>Vercel Web Analytics</strong> pour la
+            Le site utilise <strong>Cloudflare Web Analytics</strong> pour la
             mesure d&apos;audience. Cet outil fonctionne{" "}
             <strong>sans cookie</strong> et ne collecte aucune donnee
             personnelle identifiante : seules des statistiques agregees et
@@ -167,7 +167,7 @@ export default function Page() {
         </section>
 
         <p className="text-sm text-slate-400 pt-4 border-t border-slate-100">
-          Derniere mise a jour : 22 mai 2026
+          Derniere mise a jour : 28 novembre 2026
         </p>
       </div>
     </div>

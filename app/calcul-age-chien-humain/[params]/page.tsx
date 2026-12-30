@@ -39,28 +39,15 @@ function parseSlug(slug: string): { age: number; taille: TailleChien } | null {
 }
 
 export function generateStaticParams() {
+  // Site statique (Cloudflare) : une adresse absente d'ici = 404. Chaque page lie les 3 autres tailles
+  // au meme age, et parseSlug n'accepte que les ages d'AGES (9 et 11 etaient fabriques mais refuses).
+  const suffixe: Record<TailleChien, string> = { petit: "petit-chien", moyen: "chien-moyen", grand: "grand-chien", geant: "chien-geant" };
   const params: Array<{ params: string }> = [];
-
-  // petit-chien : 1, 2, 3, 5, 7, 10, 12, 15
-  for (const age of AGES) {
-    params.push({ params: `${age}-ans-petit-chien` });
+  for (const taille of TAILLES) {
+    for (const age of AGES) {
+      params.push({ params: `${age}-ans-${suffixe[taille]}` });
+    }
   }
-
-  // chien-moyen : 1, 3, 5, 7, 10, 12
-  for (const age of [1, 3, 5, 7, 10, 12]) {
-    params.push({ params: `${age}-ans-chien-moyen` });
-  }
-
-  // grand-chien : 1, 3, 5, 7, 9, 11
-  for (const age of [1, 3, 5, 7, 9, 11]) {
-    params.push({ params: `${age}-ans-grand-chien` });
-  }
-
-  // chien-geant : 1, 3, 5, 7, 9
-  for (const age of [1, 3, 5, 7, 9]) {
-    params.push({ params: `${age}-ans-chien-geant` });
-  }
-
   return params;
 }
 

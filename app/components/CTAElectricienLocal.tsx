@@ -41,9 +41,8 @@ export default function CTAElectricienLocal() {
         href={url}
         target="_blank"
         // `noopener` seul, sans `noreferrer` : la cible est un site de l'auteur,
-        // rien a masquer, et le referent permettra de voir ce trafic le jour ou
-        // une mesure d'audience sera installee sur Amatech (aujourd'hui : aucune,
-        // donc les UTM ci-dessus ne sont lus par personne).
+        // rien a masquer : le referent et les UTM ci-dessus apparaissent dans le
+        // compteur Cloudflare Web Analytics d'Amatech (installe le 28/11/2026).
         rel="noopener"
         className="inline-flex items-center gap-2 rounded-xl bg-amber-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-amber-800"
       >

@@ -62,11 +62,12 @@ function parseSlug(slug: string): {
 
   // {jour}-{mois}-{annee} : 1-janvier-2026, 31-decembre-2026
   const dateMatch = slug.match(
-    /^(\d{1,2})-(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)-(\d{4})$/
+    /^(\d{1,2})-(janvier|f[eé]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[eé]cembre)-(\d{4})$/
   );
   if (dateMatch) {
     const jour = dateMatch[1];
-    const moisNom = dateMatch[2];
+    // Les adresses sont ecrites sans accent (31-decembre-2026) : on remet l'accent pour l'affichage.
+    const moisNom = ({ fevrier: "février", aout: "août", decembre: "décembre" } as Record<string, string>)[dateMatch[2]] ?? dateMatch[2];
     const annee = dateMatch[3];
     return {
       type: "date-gregorienne",

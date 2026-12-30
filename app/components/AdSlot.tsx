@@ -27,7 +27,8 @@ const EZOIC_PLACEHOLDER_MAP: Record<string, number> = {
 };
 
 // Les deux placeholders historiques sont mappes vers les VRAIS emplacements
-// definis en variables d'environnement Vercel :
+// a definir en variables d'environnement AU MOMENT DU BUILD (bloc env de l'etape npm run build
+// dans .github/workflows/build-cloudflare.yml ; avant le 27/11/2026 c'etait chez Vercel) :
 //   1234567890 -> encart dans le contenu  (NEXT_PUBLIC_ADSENSE_SLOT_INCONTENT)
 //   0987654321 -> encart bas de page      (NEXT_PUBLIC_ADSENSE_SLOT_FOOTER)
 // Tant qu'une variable n'est pas configuree, l'encart correspondant ne

@@ -47,10 +47,11 @@ function parseSlug(slug: string): Slug | null {
 
 export function generateStaticParams() {
   const params: { params: string }[] = [];
-  // On genere un sous-ensemble pour eviter trop de pages
-  // Combinaisons: 2 sexes x 9 ages x 11 poids x 3 activites = 594 pages (taille fixe par sexe)
+  // Site statique (Cloudflare) : une adresse absente d'ici = 404. Chaque page lie les autres ages,
+  // les autres poids et l'autre sexe A LA MEME TAILLE : il faut donc les tailles 155 a 185 pour les
+  // deux sexes (190 n'est jamais liee). 2 sexes x 7 tailles x 9 ages x 11 poids x 3 activites = 4 158.
   for (const sexe of SEXES) {
-    const taillesForSexe = sexe === "homme" ? [170, 175, 180, 185] : [155, 160, 165, 170];
+    const taillesForSexe = [155, 160, 165, 170, 175, 180, 185];
     for (const age of AGES) {
       for (const poids of POIDS) {
         for (const activite of ACTIVITES) {

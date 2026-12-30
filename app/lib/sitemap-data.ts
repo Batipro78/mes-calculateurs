@@ -1,3 +1,5 @@
+import { generateAllSlugsChauffagiste } from "../prix-chauffagiste/calcChauffagiste";
+
 export type SitemapEntry = {
   url: string;
   lastModified?: string | Date;
@@ -246,21 +248,6 @@ const IMPOT_REVENUS = [15000, 18000, 20000, 22000, 25000, 28000, 30000, 32000, 3
 const BUNKER_PERSONNES = [1, 2, 4, 6, 10];
 const BUNKER_DUREES = ["2-semaines", "1-mois", "3-mois", "6-mois", "1-an", "2-ans"];
 const BUNKER_TYPES = ["basique", "standard", "nrbc", "luxe"];
-
-// Prix Chauffagiste (MANQUANT du sitemap)
-const CHAUFF_PRESTATIONS_SEO = [
-  { slug: "chaudiere-gaz-condensation", unite: "forfait", quantites: [] },
-  { slug: "pac-air-eau", unite: "forfait", quantites: [] },
-  { slug: "pac-air-air", unite: "forfait", quantites: [] },
-  { slug: "chauffe-eau-thermodynamique", unite: "forfait", quantites: [] },
-  { slug: "chauffe-eau-electrique", unite: "forfait", quantites: [] },
-  { slug: "plancher-chauffant", unite: "m2", quantites: [30, 50, 80, 120] },
-  { slug: "radiateur", unite: "unites", quantites: [2, 4, 6, 8] },
-  { slug: "entretien-chaudiere", unite: "forfait", quantites: [] },
-  { slug: "desembouage", unite: "forfait", quantites: [] },
-  { slug: "depannage-chauffage", unite: "forfait", quantites: [] },
-];
-const CHAUFF_REGIONS_SEO = ["ile-de-france", "grandes-villes", "province"];
 
 // Prix Panneaux Solaires
 const SOLAIRE_PRESTATIONS_SEO = [
@@ -2394,7 +2381,8 @@ function generateAllUrls(): SitemapEntry[] {
   for (const n of COMBINE_NB) {
     for (const c of COMBINE_COTES) {
       for (const m of COMBINE_MISES) {
-        combinePages.push({ url: `${BASE_URL}/calculateur-pari-combine/${n}-selections-${c}-cote-${m}-mise`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 });
+        // Format de la page : <n>-selections-<cote>-mise-<mise> (l'ancien « -cote-<m>-mise » donnait 80 adresses en 404)
+        combinePages.push({ url: `${BASE_URL}/calculateur-pari-combine/${n}-selections-${c}-mise-${m}`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 });
       }
     }
   }
@@ -2791,9 +2779,11 @@ function generateAllUrls(): SitemapEntry[] {
   // Handicap golf WHS
   const GOLF_SLUGS = [
     "index-5", "index-10", "index-15", "index-18", "index-20", "index-24", "index-28", "index-36",
-    "slope-100", "slope-113", "slope-125", "slope-135", "slope-145",
-    "handicap-debutant", "handicap-amateur", "handicap-pro", "handicap-femme-moyen",
-    "combien-cartes-pour-index", "formule-differentiel-golf", "whs-vs-eda",
+    // Adresses exactes des pages fabriquees (les formes courtes donnaient 404, ou une redirection pour slope-<n>)
+    "slope-100-parcours-facile", "slope-113-parcours-standard", "slope-125-parcours-difficile",
+    "slope-135-parcours-tres-difficile", "slope-145-parcours-extreme",
+    "handicap-debutant-golf", "handicap-amateur-golf", "handicap-professionnel-golf", "handicap-femme-moyen-golf",
+    "combien-cartes-pour-index-whs", "formule-differentiel-golf-whs", "whs-vs-ancien-systeme",
   ];
   const golfPages: SitemapEntry[] = GOLF_SLUGS.map((s) => ({
     url: `${BASE_URL}/calcul-handicap-golf-whs/${s}`,
@@ -2806,7 +2796,7 @@ function generateAllUrls(): SitemapEntry[] {
   const NATATION_SLUGS = [
     "allure-1min-100m", "allure-1min15-100m", "allure-1min30-100m", "allure-1min45-100m",
     "allure-2min-100m", "allure-2min15-100m", "allure-2min30-100m",
-    "vitesse-3-kmh", "vitesse-3-5-kmh", "vitesse-4-kmh", "vitesse-4-5-kmh", "vitesse-5-kmh",
+    "vitesse-3-kmh", "vitesse-3.5-kmh", "vitesse-4-kmh", "vitesse-4.5-kmh", "vitesse-5-kmh",
     "ironman-3800m-en-1h", "ironman-3800m-en-1h15", "ironman-3800m-en-1h30",
     "half-ironman-1900m-en-35min", "half-ironman-1900m-en-40min", "half-ironman-1900m-en-50min",
     "1500m-en-25min", "1500m-en-30min", "400m-en-7min",
@@ -2866,10 +2856,10 @@ function generateAllUrls(): SitemapEntry[] {
 
   // Age chien : taille x annees
   const AGE_CHIEN_SLUGS: string[] = [];
-  for (const a of [1, 2, 3, 5, 7, 10, 12, 15]) AGE_CHIEN_SLUGS.push(`${a}-ans-petit-chien`);
-  for (const a of [1, 3, 5, 7, 10, 12]) AGE_CHIEN_SLUGS.push(`${a}-ans-chien-moyen`);
-  for (const a of [1, 3, 5, 7, 9, 11]) AGE_CHIEN_SLUGS.push(`${a}-ans-grand-chien`);
-  for (const a of [1, 3, 5, 7, 9]) AGE_CHIEN_SLUGS.push(`${a}-ans-chien-geant`);
+  // Memes ages pour les 4 tailles, comme la page (9 et 11 ans n'existent pas : page introuvable).
+  for (const t of ["petit-chien", "chien-moyen", "grand-chien", "chien-geant"]) {
+    for (const a of [1, 2, 3, 5, 7, 10, 12, 15]) AGE_CHIEN_SLUGS.push(`${a}-ans-${t}`);
+  }
   const ageChienPages: SitemapEntry[] = AGE_CHIEN_SLUGS.map((s) => ({
     url: `${BASE_URL}/calcul-age-chien-humain/${s}`,
     lastModified: new Date(),
@@ -3157,19 +3147,11 @@ function generateAllUrls(): SitemapEntry[] {
     }
   }
 
-  // Pages dynamiques Prix Chauffagiste
-  const chauffPages: SitemapEntry[] = [];
-  for (const p of CHAUFF_PRESTATIONS_SEO) {
-    for (const r of CHAUFF_REGIONS_SEO) {
-      if (p.unite === "forfait") {
-        chauffPages.push({ url: `${BASE_URL}/prix-chauffagiste/${p.slug}-${r}`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 });
-      } else {
-        for (const q of p.quantites) {
-          chauffPages.push({ url: `${BASE_URL}/prix-chauffagiste/${p.slug}-${q}${p.unite}-${r}`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 });
-        }
-      }
-    }
-  }
+  // Pages dynamiques Prix Chauffagiste : memes adresses que la page (generateStaticParams).
+  // L'ancienne liste ecrite a la main donnait 27 adresses en 404 (forfaits sans « -1unites- »).
+  const chauffPages: SitemapEntry[] = generateAllSlugsChauffagiste().map((s) => ({
+    url: `${BASE_URL}/prix-chauffagiste/${s}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7,
+  }));
 
   // Pages dynamiques Prix Panneaux Solaires
   const solairePages: SitemapEntry[] = [];

@@ -71,9 +71,9 @@ function parseSlug(slug: string) {
 export function generateStaticParams() {
   const params: { params: string }[] = [];
 
-  // Combinaisons strategiques (pas toutes pour eviter trop de pages)
-  // Personnes cles x durees cles x tous les types
-  const personnesCles = [1, 2, 4, 6, 10];
+  // Site statique (Cloudflare) : une adresse absente d'ici = 404. Chaque page lie les 6 premieres
+  // valeurs de PERSONNES (hors la sienne) : 1 a 8 et 10 sont donc toutes liees, 15 et 20 jamais.
+  const personnesCles = [1, 2, 3, 4, 5, 6, 8, 10];
   const dureesCles = DUREES;
 
   for (const p of personnesCles) {
@@ -86,7 +86,7 @@ export function generateStaticParams() {
     }
   }
 
-  return params; // 5 personnes × 6 durees × 4 types = 120 pages
+  return params; // 8 personnes × 6 durees × 4 types = 192 pages
 }
 
 export async function generateMetadata({

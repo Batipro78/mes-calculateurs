@@ -19,8 +19,9 @@ function parseSlug(slug: string): { capital: number; taux: number; duree: number
 
 export function generateStaticParams() {
   const slugs: string[] = [];
+  // Site statique (Cloudflare) : une adresse absente d'ici = 404. Chaque page lie tous les TAUX.
   for (const c of CAPITAUX) {
-    for (const t of [3, 5, 8, 10]) {
+    for (const t of TAUX) {
       for (const d of [10, 20, 30]) {
         slugs.push(`${c}-euros-${t}-pourcent-${d}-ans`);
       }

@@ -19,8 +19,9 @@ function parseSlug(slug: string): { prix: number; loyer: number } | null {
 
 export function generateStaticParams() {
   const slugs: string[] = [];
+  // Site statique (Cloudflare) : une adresse absente d'ici = 404. Chaque page lie tous les LOYERS.
   for (const p of PRIX) {
-    for (const l of [500, 700, 800, 1000]) {
+    for (const l of LOYERS) {
       slugs.push(`${p}-euros-${l}-euros-mois`);
     }
   }

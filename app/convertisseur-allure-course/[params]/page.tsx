@@ -70,10 +70,10 @@ function parseSlug(slug: string): {
   }
 
   // Semi temps : semi-1h45, semi-2h
-  match = slug.match(/^semi-(\d+)h(\d+)$/);
+  match = slug.match(/^semi-(\d+)h(\d+)?$/); // minutes facultatives : « semi-2h » etait refuse
   if (match) {
     const heures = parseInt(match[1]);
-    const minutes = parseInt(match[2]);
+    const minutes = match[2] ? parseInt(match[2]) : 0;
     const tempsMin = heures * 60 + minutes;
     const allure = tempsMin / 21.0975;
     return { type: "temps", value: allure };

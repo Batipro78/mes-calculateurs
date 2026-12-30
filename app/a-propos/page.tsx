@@ -80,15 +80,10 @@ export default function Page() {
         <h2 className="text-xl font-bold text-slate-800 mb-4">Nous contacter</h2>
         <p className="text-slate-600 leading-relaxed">
           Une question, une erreur reperee, une suggestion de calculateur ?
-          Rendez-vous sur notre{" "}
-          <a href="/aide" className="text-blue-600 hover:underline font-medium">
-            page d&apos;aide
-          </a>{" "}
-          pour nous ecrire. Voir aussi nos{" "}
+          Nos coordonnees sont dans les{" "}
           <a href="/mentions-legales" className="text-blue-600 hover:underline font-medium">
             mentions legales
-          </a>{" "}
-          et notre{" "}
+          </a>. Voir aussi notre{" "}
           <a href="/confidentialite" className="text-blue-600 hover:underline font-medium">
             politique de confidentialite
           </a>

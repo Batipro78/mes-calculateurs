@@ -77,7 +77,9 @@ function parseSlug(slug: string): ParsedSlug | null {
   // Pattern: "cyberpunk-en-100mbs"
   const match2 = slug.match(/^([a-z0-9-]+)-en-(\d+)mbs$/);
   if (match2) {
-    const jeuId = match2[1];
+    // Deux adresses n'utilisent pas l'identifiant du jeu (elles donnaient « page introuvable »).
+    const ALIAS_JEUX: Record<string, string> = { baldursgate3: "bg3", cod: "cod-mw3" };
+    const jeuId = ALIAS_JEUX[match2[1]] ?? match2[1];
     const jeu = JEUX_TAILLES.find((j) => j.id === jeuId);
     if (jeu) {
       return {

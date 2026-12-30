@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Breadcrumb from "../components/Breadcrumb";
 import { EMBEDS } from "../embed/embeds";
 
@@ -158,7 +157,7 @@ export default function IntegrateursPage() {
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
           {TOP_WIDGETS.map((w) => (
-            <Link
+            <a
               key={w.slug}
               href={`/embed#${w.slug}`}
               className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-indigo-300 hover:shadow-md transition-all"
@@ -168,16 +167,16 @@ export default function IntegrateursPage() {
               </div>
               <h3 className="font-bold text-slate-800 mb-1">{w.title}</h3>
               <p className="text-sm text-slate-500">{w.description}</p>
-            </Link>
+            </a>
           ))}
         </div>
         <div className="mt-6 text-center">
-          <Link
+          <a
             href="/embed"
             className="inline-block px-6 py-3 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition-colors"
           >
             Voir le catalogue complet (7 widgets) &rarr;
-          </Link>
+          </a>
         </div>
       </div>
 

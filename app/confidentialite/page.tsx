@@ -53,7 +53,7 @@ export default function Page() {
           </p>
           <p className="text-slate-600 leading-relaxed mb-3">
             Pour la mesure d&apos;audience, le site utilise{" "}
-            <strong>Vercel Web Analytics</strong>, un outil respectueux de la
+            <strong>Cloudflare Web Analytics</strong>, un outil respectueux de la
             vie privee qui <strong>ne depose aucun cookie</strong> et ne
             collecte aucune donnee personnelle identifiante. Seules des
             statistiques agregees et anonymes sont mesurees (pages consultees,
@@ -77,7 +77,7 @@ export default function Page() {
             <li>
               <strong>Interet legitime</strong> de l&apos;editeur (article
               6.1.f RGPD) pour la mesure d&apos;audience anonyme et sans cookie
-              (Vercel Web Analytics) et pour les logs techniques
+              (Cloudflare Web Analytics) et pour les logs techniques
               d&apos;hebergement (anti-abus, securite).
             </li>
             <li>
@@ -98,7 +98,7 @@ export default function Page() {
           </h2>
           <ul className="list-disc list-inside text-slate-600 space-y-1">
             <li>
-              <strong>Statistiques d&apos;audience</strong> (Vercel Web
+              <strong>Statistiques d&apos;audience</strong> (Cloudflare Web
               Analytics) : donnees agregees et anonymes, sans identification
               individuelle.
             </li>
@@ -108,7 +108,8 @@ export default function Page() {
               ou supprimees.
             </li>
             <li>
-              <strong>Logs serveur Vercel</strong> : maximum 12 mois.
+              <strong>Logs techniques de l&apos;hebergeur (Cloudflare)</strong> :
+              duree limitee, uniquement pour la securite et la lutte anti-abus.
             </li>
           </ul>
         </section>
@@ -119,7 +120,7 @@ export default function Page() {
           </h2>
           <p className="text-slate-600 leading-relaxed">
             L&apos;hebergement et la mesure d&apos;audience sont assures par
-            Vercel Inc. (siege aux Etats-Unis),{" "}
+            Cloudflare, Inc. (siege aux Etats-Unis),{" "}
             <strong>signataire du Data Privacy Framework</strong> UE-USA
             (decision d&apos;adequation de la Commission europeenne du 10
             juillet 2023). Les donnees des formulaires de devis sont traitees
@@ -178,7 +179,7 @@ export default function Page() {
           <p className="text-slate-600 leading-relaxed">
             Ce site <strong>ne depose aucun cookie de mesure d&apos;audience
             ni de publicite</strong> sur votre appareil. La mesure
-            d&apos;audience (Vercel Web Analytics) fonctionne sans cookie et
+            d&apos;audience (Cloudflare Web Analytics) fonctionne sans cookie et
             sans donnee personnelle identifiante. Aucun bandeau de
             consentement n&apos;est donc necessaire pour naviguer sur le site.
           </p>
@@ -196,7 +197,7 @@ export default function Page() {
         </section>
 
         <p className="text-sm text-slate-400 pt-4 border-t border-slate-100">
-          Derniere mise a jour : 15 juin 2026
+          Derniere mise a jour : 28 novembre 2026
         </p>
       </div>
     </div>

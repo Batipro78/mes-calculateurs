@@ -14,6 +14,12 @@ on:
 permissions:
   contents: write
 
+# Deux pushes rapproches : on arrete le build le plus ancien, seul le dernier commit compte
+# (sinon deux releases se croisent et chacune efface l'autre).
+concurrency:
+  group: build-cloudflare
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest

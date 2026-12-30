@@ -68,19 +68,12 @@ function parseSlug(slug: string): {
     return { type: "vitesse", value: vitesse, label: `${vitesse} km/h` };
   }
 
-  // Distance temps : 1500m-en-25min, ironman-3800m-en-1h30
-  match = slug.match(/^(?:(ironman|half-ironman|[\d]+)m)-en-([\d]+)(?:h(\d+))?min?$/);
-  if (match) {
-    const distanceStr = match[1];
-    const heures = parseInt(match[2]) || 0;
-    const minutes = parseInt(match[3]) || 0;
-    const tempsMin = heures * 60 + minutes;
-
-    let distance = 0;
-    if (distanceStr === "ironman") distance = 3800;
-    else if (distanceStr === "half-ironman") distance = 1900;
-    else distance = parseInt(distanceStr);
-
+  // Distance temps : 1500m-en-25min, ironman-3800m-en-1h30. On lit la distance et le temps dans
+  // DISTANCES_CIBLES : l'ancienne expression refusait les pages ironman (page introuvable) et lisait
+  // « 25min » comme 25 HEURES (1500 m en 25 min affichait une allure de 100:00/100 m).
+  const cible = DISTANCES_CIBLES.find((dc) => dc.slug === slug);
+  if (cible) {
+    const { distance, tempsMin } = cible;
     const allure = tempsMin / (distance / 100);
     return {
       type: "distance",
